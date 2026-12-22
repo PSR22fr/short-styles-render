@@ -1,0 +1,16 @@
+*
+!.gitignore
+!.gitattributes
+!.github/
+!.github/**
+!ci/
+!ci/*.py
+!*/
+_common/
+out/
+!*/*.js
+!*/index.html
+!*/timings.json
+!*/audio.m4a
+!*/vendor/three.module.js
+DELEGATE_BRIEF.md

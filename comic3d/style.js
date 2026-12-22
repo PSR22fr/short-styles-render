@@ -1,0 +1,1 @@
+export default {capSize:104,toon:true,outline:.05,sky:['#f2b880','#e8865c'],key:[0xffe2b0,3.1],rim:[0x6fb7ff,1.2],hemi:[0xfff0dc,0x6b5a86,1.25],env:0,flat:true,grain:.3,font:'Impact',hud:{font:'Impact',bg:'#fff3d6',border:'#15110f',color:'#15110f',line:'#15110f',size:48,weight:400}};

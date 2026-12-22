@@ -1,0 +1,4 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>paint</title><style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}canvas,#grain{position:absolute;left:0;top:0;width:1080px;height:1920px}#grain{z-index:3;pointer-events:none}#hud{z-index:4}#c{}
+#caption,#big{position:absolute;z-index:5;white-space:nowrap;line-height:1.15;display:none}#caption{left:0;top:1500px;width:1080px;text-align:center;transform:translateY(-50%);font-family:'Comic Sans MS';font-weight:900;color:#fff;-webkit-text-stroke:14px #0b1016;paint-order:stroke fill;}#caption .on{color:#FFD54F;}#big{left:540px;top:330px;display:none;}
+</style><body><canvas id="c" width="1080" height="1920"></canvas><div id="grain"></div><div id="big"></div><div id="caption"></div><script type="module" src="./stage2.js"></script></body></html>

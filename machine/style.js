@@ -1,0 +1,1 @@
+export default {capSize:100,sky:['#39424d','#171b21'],fog:['#1c2127',40,110],key:[0xfff0dc,3.4],rim:[0x8fc1ff,3],hemi:[0xdfe8f2,0x2a2f36,.9],env:1.4,exposure:1.05,font:'Bahnschrift',hud:{font:'Bahnschrift',bg:'#101419',border:'#ffb02e',line:'#ffb02e',size:56}};
