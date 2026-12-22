@@ -5,6 +5,7 @@
 !.github/**
 !ci/
 !ci/*.py
+!ci/briefs/*.md
 !*/
 _common/
 out/

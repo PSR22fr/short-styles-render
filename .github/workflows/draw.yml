@@ -1,0 +1,30 @@
+# The free DeepSeek model writes the scene files for the chosen styles; the results go to a release.
+name: draw
+on:
+  workflow_dispatch:
+    inputs:
+      styles: {description: 'JSON list of styles', default: '["comic3d"]'}
+permissions: {contents: write}
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh release create "draw-$GITHUB_RUN_NUMBER" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "draw-$GITHUB_RUN_NUMBER" --notes "Scene files"
+        env: {GH_TOKEN: '${{ github.token }}'}
+  draw:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {style: '${{ fromJSON(inputs.styles) }}'}
+    env: {STYLE: '${{ matrix.style }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: npm i -g opencode-ai@1.19.6 && opencode --version
+      - run: python3 ci/draw_ci.py "$STYLE"
+      - if: always()
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: for j in kit shotsA shotsB; do [ -f "$STYLE/$j.js" ] && cp "$STYLE/$j.js" "$STYLE-$j.js" && gh release upload "draw-$GITHUB_RUN_NUMBER" "$STYLE-$j.js" --clobber -R "$GITHUB_REPOSITORY"; done; true
