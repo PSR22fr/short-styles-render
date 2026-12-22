@@ -20,14 +20,14 @@ export function build(){
   const gymG=group();
   const gymSign=buildSign('MUSCLE GYM'); gymSign.position.set(-1.8,0,-.5); gymG.add(gymSign);
   const gymCube=buildFatCube(); gymG.add(gymCube.root);
-  const gymX=cross3(0xe53026,.85); gymX.position.set(.55,3.6,1.0); gymG.add(gymX);
+  const gymX=cross3(0xe53026,1.5); gymX.position.set(-.7,2.5,2.2); gymG.add(gymX);
   root.add(gymG);
 
   const wcG=group();
   const toilet=toilet3(); toilet.position.set(31.4,0,-1.0); wcG.add(toilet);
   const wcSign=buildSign('TOILET',0x4d96ff); wcSign.position.set(28.6,0,-1.2); wcG.add(wcSign);
   const wcCube=buildFatCube(); wcCube.root.position.set(28.0,0,.9); wcG.add(wcCube.root);
-  const wcX=cross3(0xe53026,.85); wcX.position.set(28.0,3.6,1.0); wcG.add(wcX);
+  const wcX=cross3(0xe53026,1.5); wcX.position.set(31.1,1.9,1.9); wcG.add(wcX);
   root.add(wcG);
 
   const gx=-20, gz=-4.3;
@@ -103,7 +103,7 @@ export function build(){
       wcCube.root.position.set(28.0,.02+.08*Math.abs(Math.sin(t*7)),.9); wcCube.root.rotation.set(0,0,.06*Math.sin(t*9));
       wcCube.set({face:'scared',squash:.1*Math.sin(t*9)});
       wcX.scale.setScalar(Math.max(1e-4,pop(t,wP)));
-      return {cam:{cx:lerp(29.7,29.5,u),cy:2.4,width:lerp(6.05,5.9,u),yaw:0,pitch:0},labels:[]};
+      return {cam:{cx:lerp(30.1,30.3,u),cy:2.4,width:lerp(6.05,5.9,u),yaw:0,pitch:0},labels:[]};
     },
     3:(t,beat,p,W)=>{
       show(root,town,cellG,cellCubes);
@@ -142,7 +142,7 @@ export function build(){
       cubes7.forEach((c,i)=>{
         c.root.visible=i<4;
         if(i>=4)return;
-        const st=wB+i*.13, u=clamp((t-st)/.8,0,1);
+        const st=wB-.2+i*.26, u=t<st?0:((t-st)/1.04)%1;
         const x=lerp(-45.6,-40.75,u), z=lerp(1.6,.35,u);
         const hop=.3*Math.abs(Math.sin(t*11+i*1.6))*(1-ss(.8,1,u));
         const sc=Math.max(1e-4,lerp(1,.12,ss(.82,1,u)));
@@ -157,7 +157,7 @@ export function build(){
         m.position.set(fx,.12+.5*s,.12);
       });
       o2s.forEach((g,i)=>{
-        const st=wO+i*.08, u=clamp((t-st)/.75,0,1);
+        const st=wO+i*.16, u=t<st?0:((t-st)/(.16*o2s.length))%1;
         const x=lerp(-34.4,-39.5,u), z=.4+(i%2)*.7;
         const hop=.3*Math.abs(Math.sin(t*12+i*1.3))*(1-ss(.85,1,u));
         const sc=Math.max(1e-4,lerp(1,.15,ss(.85,1,u)));

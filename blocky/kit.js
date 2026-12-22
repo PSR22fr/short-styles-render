@@ -149,7 +149,7 @@ export function buildTown(){
     root.add(soft(1.95*s,1.25*s,1.8*s,.12*s,lb,x,3.65*s,z));
     root.add(soft(1.15*s,.95*s,1.1*s,.1*s,la,x,4.55*s,z));
   };
-  for(let i=0;i<10;i++){const s=.75+rnd(i*29+5)*.45; tree(-27+i*6+(rnd(i*41+9)-.5)*2.2,6.4+rnd(i*61+13)*2.2,s);}
+  for(let i=0;i<10;i++){const s=.75+rnd(i*29+5)*.45; tree(-27+i*6+(rnd(i*41+9)-.5)*2.2,-13.5-rnd(i*61+13)*2.2,s);}
   for(let i=0;i<6;i++){const s=.8+rnd(i*23+7)*.5; tree(-30+i*12+rnd(i*37+3)*4,-18-rnd(i*71+1)*4,s);}
   const cm=mat(COL.cloud,{rough:.95,glow:0xffffff,glowI:.22});
   const puffs=[[0,0,0,3.2,1.15,1.7],[-2.2,-.18,.2,2.4,1.0,1.4],[2.3,-.12,.1,2.5,1.05,1.5],[.7,.55,-.2,2.0,.95,1.3]];
