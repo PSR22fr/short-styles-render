@@ -1,6 +1,6 @@
 // Crude MS-Paint comic drawing kit for "where does body fat go". Pure functions of their args.
 import {ink,circ,oval,box,svg,text,ARM,ARM_LINES,clamp,lerp,TAU,rnd} from './lib2.js';
-const K='#111', SW=5, FONT="'Comic Sans MS',Comic Sans MS,cursive", O={stroke:K,w:SW};
+const K='#111', SW=5, FONT="'Comic Sans MS',Comic Sans MS,cursive";
 function mix(a,b,u){const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(lerp(v,B[i],clamp(u,0,1))).toString(16).padStart(2,'0')).join('')}
 function limb(c,pts,fill,w=16){c.save();c.lineCap='round';c.lineJoin='round';c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.strokeStyle=K;c.lineWidth=w+10;c.stroke();c.strokeStyle=fill;c.lineWidth=w;c.stroke();c.restore()}
 function wob(c,x,y,r,o,seed=0){c.beginPath();for(let i=0;i<=16;i++){const a=i/16*TAU,rr=r*(1+.045*Math.sin(a*3+seed*1.7)+.03*Math.sin(a*5+seed*2.3));const px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;i?c.lineTo(px,py):c.moveTo(px,py)}c.closePath();ink(c,o)}
@@ -15,7 +15,6 @@ export function bg(c,t,id=1){
   c.strokeStyle='rgba(0,0,0,.16)';c.lineWidth=6;c.stroke();c.restore();
   c.save();c.fillStyle='rgba(0,0,0,.05)';c.fillRect(-300,1480,1700,80);c.restore();
 }
-
 export function fat(c,{t=0}={}){
   c.save();c.translate(0,3*Math.sin(t*5));
   c.beginPath();
@@ -35,7 +34,6 @@ export function fat(c,{t=0}={}){
   c.beginPath();c.moveTo(-46,-40);c.quadraticCurveTo(-58,-32,-56,-20);ink(c,{stroke:'#B8860B',w:5});
   c.restore();
 }
-
 export function cell(c,{fill=.6,t=0}={}){
   const f=clamp(fill,0,1);
   wob(c,0,0,125,{fill:'#FFD9C9',stroke:K,w:SW},1);
@@ -47,7 +45,6 @@ export function cell(c,{fill=.6,t=0}={}){
   oval(c,-82,56,23,17,{fill:'#B06C9A',stroke:K,w:4},-.5);
   circ(c,-86,54,6,{fill:'#7E4A71'});
 }
-
 export function muscle(c,{burn=0,t=0}={}){
   const b=clamp(burn,0,1);
   svg(c,ARM,{fill:mix('#EE8A72','#FF4B2B',b),stroke:K,w:SW});
@@ -65,7 +62,6 @@ export function muscle(c,{burn=0,t=0}={}){
   }
   if(t){void t}
 }
-
 export function toilet(c){
   // pedestal + base
   c.beginPath();c.moveTo(18,150);c.lineTo(112,150);c.lineTo(132,244);c.lineTo(2,244);c.closePath();ink(c,{fill:'#D9EAF1',stroke:K,w:SW});
@@ -88,7 +84,6 @@ export function toilet(c){
   circ(c,-53,-126,7,{fill:'#B9D3DF',stroke:K,w:4});
   c.beginPath();c.moveTo(-204,60);c.lineTo(-70,60);ink(c,{stroke:'#B9D3DF',w:5});
 }
-
 export function cross(c,{u=1}={}){
   const p=clamp(u,0,1);if(p<=0)return;
   c.save();c.lineCap='round';
@@ -97,7 +92,6 @@ export function cross(c,{u=1}={}){
   draw(K,86,0);draw('#E53935',64,0);draw('#FF8A80',12,14);
   c.restore();
 }
-
 export function person(c,{breath=0,lungs=0,t=0}={}){
   const br=clamp(breath,0,1),hl=clamp(lungs,0,1),skin='#F3C7A4';
   // arms
@@ -152,7 +146,6 @@ export function person(c,{breath=0,lungs=0,t=0}={}){
   oval(c,0,-330,34,mh,{fill:'#6B2E2E',stroke:K,w:5});
   oval(c,0,-330+mh*.4,20,mh*.45,{fill:'#E57373'});
 }
-
 export function vessel(c,{t=0}={}){
   box(c,0,0,1080,292,46,{fill:'#E8A1A1',stroke:K,w:SW});
   box(c,0,0,1044,200,32,{fill:'#FFDCDC',stroke:'#C96B6B',w:4});
@@ -172,7 +165,6 @@ export function vessel(c,{t=0}={}){
     }
   });
 }
-
 export function water(c){
   c.beginPath();c.moveTo(0,-80);
   c.bezierCurveTo(20,-38,62,0,62,36);c.bezierCurveTo(62,68,34,82,0,82);
@@ -181,19 +173,16 @@ export function water(c){
   oval(c,-22,18,11,24,{fill:'#B3E5FC'},.35);
   circ(c,20,44,6,{fill:'#B3E5FC'});
 }
-
 export function co2(c){
   const ball=(x,r,fill,lab)=>{circ(c,x,0,r,{fill,stroke:K,w:SW});oval(c,x-r*.3,-r*.36,r*.28,r*.15,{fill:'rgba(255,255,255,.45)'},-.5);text(c,lab,x,3,{size:r*1.05,weight:700,font:FONT,color:'#FFF'})};
   ball(-85,46,'#E53935','O');ball(85,46,'#E53935','O');ball(0,50,'#5F5F5F','C');
 }
-
 export function banner(c,str){
   c.save();c.fillStyle='#FFF';c.fillRect(-30,-30,1140,230);
   c.beginPath();c.moveTo(-30,200);c.lineTo(1110,200);ink(c,{stroke:K,w:9});
   text(c,str,540,120,{size:92,weight:700,font:FONT,color:'#000'});
   c.restore();
 }
-
 export function dude(c,{face='smug',t=0}={}){
   const pal='#F6D7C3';
   // legs + feet
