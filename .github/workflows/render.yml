@@ -43,7 +43,9 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           gh release download "$TAG" -D parts -p "$STYLE-*.mp4"
           for f in parts/*.mp4; do echo "file '$f'"; done > list.txt; cat list.txt
-          ffmpeg -v error -f concat -safe 0 -i list.txt -i "$STYLE/audio.m4a" -map 0:v -map 1:a -c copy -shortest -movflags +faststart "$STYLE.mp4"
+          ffmpeg -v error -f concat -safe 0 -i list.txt -i "$STYLE/audio.m4a" -map 0:v -map 1:a -c copy -shortest full.mp4
+          if [ "$(stat -c %s full.mp4)" -gt 45000000 ]; then V="-c:v libx264 -preset slow -crf 20 -maxrate 9M -bufsize 18M -pix_fmt yuv420p"; else V="-c:v copy"; fi
+          ffmpeg -v error -i full.mp4 $V -c:a copy -movflags +faststart "$STYLE.mp4"
           test "$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$STYLE.mp4" | tr -d ,)" = 1004
           gh release upload "$TAG" "$STYLE.mp4" --clobber
           for f in parts/*.mp4; do gh release delete-asset "$TAG" "$(basename "$f")" -y; done

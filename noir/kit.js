@@ -19,7 +19,7 @@ function lamp(root,color,intensity,pos,target,angle,shadow=false){
 export function buildOffice(){
   const root=group();
   const floor=mat(0x101724,R9), wall=mat(0x162033,R9), wood=mat(0x3b2a20,R9), dark=mat(0x0c1018,R9);
-  const paper=mat(0xd6cfbd,R9), cold=mat(0x9fc4ff,{rough:.9,glow:0x8fb8e8,glowI:1.25});
+  const paper=mat(0xd6cfbd,R9);
   root.add(box(18,.3,16,floor,0,-.15,1));
   root.add(box(18,9.5,.35,wall,0,4.75,-4.2));
   root.add(box(18,.32,.16,dark,0,.16,-4.0));
@@ -38,7 +38,8 @@ export function buildOffice(){
   root.add(lb,stem,shade);
   lamp(root,0xffbf6e,48,[1.02,3.05,-1.46],[.15,2.2,-1.5],.62,true);
   root.add(box(3.9,3.2,.16,dark,-1.05,4.55,-3.97));
-  for(let i=0;i<11;i++)root.add(box(3.4,.16,.05,cold,-1.05,3.2+i*.26,-3.87));
+  const blinds=card(3.4,2.95,(g,W,H)=>{g.fillStyle='#a6c8ff';for(let i=0;i<11;i++)g.fillRect(0,H*(.03+i*.09),W,H*.052)});
+  blinds.position.set(-1.05,4.55,-3.85); root.add(blinds);
   root.add(box(.12,3.0,.14,dark,-1.05,4.55,-3.82));
   root.add(box(3.5,.12,.18,dark,-1.05,6.12,-3.8));
   return {root};
@@ -51,7 +52,7 @@ export function buildFigure(){
   body.add(soft(.34,.2,.6,.08,dark,-.24,.1,.08),soft(.34,.2,.6,.08,dark,.24,.1,.08));
   body.add(cyl(.62,.99,2.55,coat,0,2.12,0));
   body.add(cyl(.46,.62,.42,coat,0,3.5,0));
-  const belt=ring(.75,.06,mattBelt,0,2.35,0); belt.rotation.x=Math.PI/2; body.add(belt);
+  const belt=ring(.8,.06,mattBelt,0,2.35,0); belt.rotation.x=Math.PI/2; body.add(belt);
   body.add(box(.16,.62,.06,red,0,3.05,.58));
   body.add(box(.2,.2,.08,red,0,3.36,.56));
   body.add(cyl(.2,.25,.32,skin,0,3.62,0));
@@ -140,7 +141,7 @@ export function buildBoard(){
     x.strokeStyle='#f0c09a'; x.lineWidth=W*.04;
     x.beginPath(); x.moveTo(W*.36,H*.56); x.quadraticCurveTo(W*.42,H*.38,W*.51,H*.43); x.stroke();
   });
-  arm.position.set(-1.5,1.45,.24); arm.rotation.z=.07; root.add(arm);
+  arm.position.set(-1.5,1.4,.24); arm.rotation.z=.07; root.add(arm);
   const wc=card(2.0,2.3,(x,W,H)=>{
     x.fillStyle='#d9d4c8'; x.fillRect(0,0,W,H);
     x.strokeStyle='#f2ede0'; x.lineWidth=W*.04; x.strokeRect(W*.025,H*.025,W*.95,H*.95);
@@ -168,10 +169,10 @@ export function buildBoard(){
   note(1.9,1.38,-.1,true);
   note(.15,-2.85,.04,false);
   const pin=(x,y)=>{root.add(ball(.085,pinM,x,y,.38))};
-  pin(-1.5,2.38); pin(1.5,.43); pin(-2.15,-1.42); pin(1.9,1.9); pin(.15,-2.32);
+  pin(-1.5,2.33); pin(1.5,.43); pin(-2.15,-1.42); pin(1.9,1.9); pin(.15,-2.32);
   const str=(a,b,dip)=>{const m=[(a[0]+b[0])/2,(a[1]+b[1])/2,.55+dip]; root.add(tube([[a[0],a[1],.36],m,[b[0],b[1],.36]],.022,red))};
-  str([-1.5,2.38],[1.5,.43],.04);
-  str([-1.5,2.38],[1.9,1.9],.08);
+  str([-1.5,2.33],[1.5,.43],.04);
+  str([-1.5,2.33],[1.9,1.9],.08);
   str([1.5,.43],[-2.15,-1.42],.06);
   str([-2.15,-1.42],[.15,-2.32],.1);
   const light=new THREE.PointLight(0xffb066,26,0,1); light.position.set(0,1.8,4.4); root.add(light);
