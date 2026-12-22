@@ -1,4 +1,4 @@
-import {THREE,clamp,lerp,ss,pop,TAU,group,onPath,show} from './lib3.js';
+import {THREE,clamp,lerp,ss,pop,TAU,group,onPath,show,words} from './lib3.js';
 import {buildMap,sticker,ROUTE} from './kit.js';
 
 const mixCam=(a,b,u)=>({cx:lerp(a.cx,b.cx,u),cy:lerp(a.cy,b.cy,u),width:lerp(a.width,b.width,u),yaw:lerp(a.yaw||0,b.yaw||0,u),pitch:lerp(a.pitch||-26,b.pitch||-26,u)});
@@ -33,14 +33,15 @@ export function build(){
 
   // 6: water and co2 on muscle ridge
   const s6=group();root.add(s6);
+  const qs=[0,1].map(()=>{const m=words('?',1.5,1.5,{color:'#0b3f8f',bg:'rgba(255,255,255,.96)',r:60,weight:900});s6.add(m);return m});
   const water6=mk('water',2.2),co2_6=mk('co2',2.6);
   s6.add(water6,co2_6);
 
   // 7: three water drops leaving for the sea
   const s7=group();root.add(s7);
   const drops=[],dropFrom=[{x:2.5,y:1.6},{x:3.3,y:.9},{x:4.1,y:.2}];
-  const dropTo=[{x:7.2,y:2.2},{x:7.3,y:0},{x:7.2,y:-2.2}];
-  for(let i=0;i<3;i++){const st=mk('water',.9);s7.add(st);drops.push(st)}
+  const dropTo=[{x:5.7,y:2.9},{x:6,y:.3},{x:5.7,y:-2.3}];
+  for(let i=0;i<3;i++){const st=mk('water',1.35);s7.add(st);drops.push(st)}
 
   // 8: co2 riding the route, lungs at the end
   const s8=group();root.add(s8);
@@ -50,7 +51,7 @@ export function build(){
 
   // 9: person breathing out eight co2
   const s9=group();root.add(s9);
-  const person9=mk('person',3),breath=[];
+  const person9=mk('person',3),breath=[];s9.add(person9);
   for(let i=0;i<8;i++){const st=mk('co2',.9);s9.add(st);breath.push(st)}
 
   // 10: seven cells shrinking on fat hills
@@ -79,6 +80,7 @@ export function build(){
       const cam=easeCam(PREV6,mixCam(A,END6,p),t,beat.start);
       const Ww=W('water'),Wc=W('carbon');
       const sw=pop(t,Ww),sc=pop(t,Wc);
+      qs.forEach((m,i)=>{const k=pop(t,beat.start+.1+i*.12)*(1-ss(0,.12,t-(i?Wc:Ww)));m.visible=k>.01;m.scale.setScalar(Math.max(1e-4,k));m.position.set(i?4.5:1.9,(i?.9:1.5)+.05*Math.sin(t*3+i),1.2)});
       water6.visible=sw>0;
       if(water6.visible)peg(water6,1.9,1.6,t,0,sw);
       co2_6.visible=sc>0;
@@ -90,14 +92,14 @@ export function build(){
     },
 
     7:(t,beat,p,W)=>{
-      show(root,map.root,s7);map.set({river:1,route:1});
+      show(root,map.root,s7);map.set({river:1,route:1,names:1});
       const A={cx:3.6,cy:0,width:8,yaw:0,pitch:-24};
       const cam=easeCam(END6,mixCam(A,END7,p),t,beat.start);
       const Ws=W('sweat'),Wp=W('pee'),Wb=W('breath');
       const ats=[Ws,Wp,Wb],names=['sweat','pee','breath'];
       const labels=[];
       for(let i=0;i<3;i++){
-        const st=drops[i],at=ats[i],u=ss(at,at+.9,t),sc=pop(t,at);
+        const st=drops[i],at=ats[i],u=ss(at,at+.9,t),sc=pop(t,beat.start+.1+i*.1);
         st.visible=sc>0;
         if(st.visible){
           const a=dropFrom[i],b=dropTo[i];
@@ -105,32 +107,32 @@ export function build(){
           peg(st,x,y,t,i,sc);
           st.position.z=1.2+.5*Math.sin(u*Math.PI);
         }
-        labels.push({text:names[i],x:dropTo[i].x,y:dropTo[i].y,z:1.8,at,dx:0,dy:-160});
+        labels.push({text:names[i],x:dropTo[i].x,y:dropTo[i].y,z:1.8,at,dx:-10,dy:-150});
       }
       return {cam,labels};
     },
 
     8:(t,beat,p,W)=>{
-      show(root,map.root,s8);map.set({river:1,route:1});
+      show(root,map.root,s8);map.set({river:1,route:1,names:1});
       const Wo=W('only'),Wx=W('exit'),Wl=W('lungs');
       const u=ss(Wo,Wx,t);
-      map.set({river:1,route:u});
+      map.set({river:1,route:u,names:1});
       const des={cx:lerp(2.8,0,u),cy:lerp(.4,-4,u),width:lerp(7.7,6,u),yaw:0,pitch:lerp(-24,-26,u)};
       const cam=easeCam(END7,des,t,beat.start);
       for(let i=0;i<routeCo2.length;i++){
         const st=routeCo2[i],s=clamp(u-i*.06,0,1);
-        st.visible=u>.002&&s>.002;
+        const k=ss(0,.15,s),hx=1.9+(i%3)*1.1,hy=i<3?-.3:-1.1;st.visible=true;
         if(st.visible){
           const q=onPath(ROUTE,s);
           const ox=.16*Math.sin(i*2.1),oy=(i%2?.2:-.2);
-          peg(st,q.x+ox,q.y+oy,t,i,pop(t,Wo+i*.04));
+          peg(st,lerp(hx,q.x+ox,k),lerp(hy,q.y+oy,k),t,i,1.15*pop(t,beat.start+.1+i*.05));
         }
       }
       const sl=pop(t,Wl);
       lungs8.visible=sl>0;
       if(lungs8.visible)peg(lungs8,0,-4.4,t,0,sl);
       return {cam,labels:[
-        {text:'the exit',x:0,y:-4.4,z:2.2,at:Wx,dx:0,dy:-160}
+        {text:'the exit',x:0,y:-4.4,z:2.2,at:Wx,dx:-190,dy:-330}
       ]};
     },
 
@@ -147,7 +149,7 @@ export function build(){
         const st=breath[i],at=Wb+i*.15,u=ss(at,at+.65,t),sc=pop(t,at);
         st.visible=sc>0;
         if(st.visible){
-          const tx=2.4+(i%3)*.35,ty=-2.8-(i%4)*.32;
+          const tx=1.2+(i%3)*.75,ty=-2.5-(i%4)*.6;
           const x=lerp(mouth.x,tx,u),y=lerp(mouth.y,ty,u)+.35*Math.sin(u*Math.PI);
           peg(st,x,y,t,i+1,sc*lerp(.7,1,u));
           st.position.z=1.2+.5*Math.sin(u*Math.PI);
@@ -162,7 +164,7 @@ export function build(){
       const cam=easeCam(END9,mixCam(A,END10,p),t,beat.start);
       const Ws=W('shrink'),Ww=W('wait');
       const sh=ss(Ws,Ws+.5,t);
-      const shrink=lerp(1,.6/1.7,sh);
+      const shrink=lerp(1,1/1.7,sh);
       for(let i=0;i<7;i++){
         const at=beat.start+.1+i*.05,sc=pop(t,at)*shrink;
         cells10[i].visible=sc>0;

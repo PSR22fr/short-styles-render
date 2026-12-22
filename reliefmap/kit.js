@@ -64,14 +64,14 @@ export function buildMap(){
     const d=box(.34,.13,.09,dm,p.x,p.y,p.z);d.rotation.z=Math.atan2(b.y-a.y,b.x-a.x);root.add(d);dashes.push(d);
   }
 
-  const lab=(s,w,x,y,z,c)=>{const m=words(s,w,.5,{color:c,bg:'rgba(255,253,242,.96)',r:22,weight:900});m.position.set(x,y,z);root.add(m)};
+  const lab=(s,w,x,y,z,c)=>{const m=words(s,w,.5,{color:c,bg:'rgba(255,253,242,.96)',r:22,weight:900});m.position.set(x,y,z);root.add(m);labs.push(m)};const labs=[];
   lab('FAT',1.45,-3,4.5,1.0,'#6b4600');
   lab('MUSCLE',1.95,3.2,1,1.0,'#7d1d12');
   lab('LUNGS',1.6,0,-4.6,.3,'#8a1f45');
 
   const set=(o={})=>{
     const rv=clamp(o.river??1,0,1),rt=clamp(o.route??1,0,1),tot=rgeo.index.count;
-    rgeo.setDrawRange(0,Math.floor(rv*tot/6+1e-6)*6);
+    labs.forEach(m=>m.visible=!!o.names);rgeo.setDrawRange(0,Math.floor(rv*tot/6+1e-6)*6);
     const n=Math.floor(rt*26+1e-6);
     for(let i=0;i<26;i++)dashes[i].visible=i<n;
   };
@@ -187,7 +187,7 @@ export function sticker(kind,size=2){
     const g=x.createRadialGradient(0,0,0,0,0,W/2);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(.55,'rgba(0,0,0,.32)');g.addColorStop(1,'rgba(0,0,0,0)');
     x.save();x.translate(W/2,H/2);x.scale(1,H/W);x.fillStyle=g;x.beginPath();x.arc(0,0,W/2,0,TAU);x.fill();x.restore();
   },{ppu:64});
-  sh.position.set(0,-size*.56,-size*.1);sh.material.depthWrite=false;sh.renderOrder=1;c.renderOrder=2;
+  sh.position.set(0,-size*.56,-size*.1);sh.material.depthWrite=false;sh.renderOrder=1;c.renderOrder=2;c.material.depthWrite=false;
   return group(sh,c);
 }
 
@@ -201,6 +201,6 @@ export function stamp(str){
     if(w>W*.78){fs*=W*.78/w;x.font=`900 ${fs}px Arial`}
     x.fillStyle=red;x.textAlign='center';x.textBaseline='middle';x.fillText(s,W/2,H/2+H*.02);
   },{ppu:160});
-  m.rotation.z=-.1;
+  m.rotation.z=-.1;m.material.depthWrite=false;m.renderOrder=5;
   return m;
 }

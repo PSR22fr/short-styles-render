@@ -1,1 +1,1 @@
-export default {capSize:72,capWords:5,sky:['#0b5cc8','#083f8c'],key:[0xffffff,2.8],keyPos:[-9,14,8],rim:[0xffffff,.4],hemi:[0xffffff,0x3a62a0,1.1],env:.5,shadow:.55,exposure:1,font:'Arial',hud:{font:"'Segoe Print'",bg:'rgba(0,0,0,0)',color:'#ffe14a',line:'#ffe14a',size:58}};
+export default {capSize:72,capWords:5,sky:['#0b5cc8','#083f8c'],key:[0xffffff,2.8],keyPos:[-9,14,8],rim:[0xffffff,.4],hemi:[0xffffff,0x3a62a0,1.1],env:.5,shadow:.55,exposure:1,font:'Arial',hud:{font:"'Segoe Print'",bg:'rgba(6,20,44,.72)',color:'#ffe14a',line:'#ffe14a',size:84}};

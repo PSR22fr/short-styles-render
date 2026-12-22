@@ -1,4 +1,4 @@
-import {THREE,clamp,lerp,ss,pop,TAU,group,onPath} from './lib3.js';
+import {THREE,clamp,lerp,ss,pop,TAU,group,onPath,show} from './lib3.js';
 import {buildMap,sticker,stamp,RIVER} from './kit.js';
 
 const mixCam=(a,b,u)=>({cx:lerp(a.cx,b.cx,u),cy:lerp(a.cy,b.cy,u),width:lerp(a.width,b.width,u),yaw:lerp(a.yaw||0,b.yaw||0,u),pitch:lerp(a.pitch||-26,b.pitch||-26,u)});
@@ -142,16 +142,16 @@ export function build(){
     4:(t,beat,p,W)=>{
       const Wl=W('let'),Wb=W('blood');
       const u=ss(Wl,Wb,t),head=onPath(RIVER,u);
-      show(root,map.root,s4);map.set({river:u,route:1});
+      show(root,map.root,s4);map.set({river:u,route:1,names:1});
       const des={cx:head.x,cy:head.y,width:6,yaw:0,pitch:lerp(-26,-24,u)};
       const cam=easeCam(PREV[4],des,t,beat.start);
       for(let i=0;i<6;i++){
         const st=riders[i],s=clamp(u*1.18-i*.075,0,1);
-        st.visible=s>.005;
-        if(st.visible){
+        if(s<=.005)peg(st,-4.6+(i%3)*1.6,i<3?5.6:4.5,t,i,1.7*pop(t,beat.start+i*.04));
+        else{
           const q=onPath(RIVER,s);
           const ox=.14*Math.sin(i*2.1),oy=(i%2?.24:-.24);
-          peg(st,q.x+ox,q.y+oy,t,i,pop(t,Wl+i*.05));
+          const k=ss(0,.16,s);peg(st,lerp(-4.6+(i%3)*1.6,q.x+ox,k),lerp(i<3?5.6:4.5,q.y+oy,k),t,i,lerp(1.7,1.15,k));
         }
       }
       return {cam,labels:[{text:'blood',x:head.x,y:head.y,z:1.9,at:Wb,dx:70,dy:-160}]};
